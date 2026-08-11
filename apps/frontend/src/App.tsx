@@ -1,10 +1,56 @@
 import { useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
 import './App.css';
 
 type Locale = 'ru' | 'en';
-type ProjectId = 'whoisit' | 'watch' | 'balls';
+type ProjectId = 'whoisit' | 'watch' | 'airengine';
 
-const content = {
+type LocaleContent = {
+  nav: Array<{ href: string; label: string }>;
+  hero: {
+    kicker: string;
+    title: string;
+    description: string;
+    primaryCta: string;
+    secondaryCta: string;
+  };
+  servicesTitle: string;
+  services: Array<{ icon: string; title: string; description: string }>;
+  expertiseTitle: string;
+  expertise: string[];
+  portfolioTitle: string;
+  portfolioLead: string;
+  portfolioCta: string;
+  projectAction: string;
+  aboutTitle: string;
+  aboutDescription: string;
+  process: Array<{ step: string; title: string; description: string }>;
+  testimonialsTitle: string;
+  contactTitle: string;
+  contactText: string;
+  form: {
+    title: string;
+    name: string;
+    company: string;
+    email: string;
+    phone: string;
+    message: string;
+    submit: string;
+    note: string;
+  };
+};
+
+type ProjectCard = {
+  id: ProjectId;
+  title: string;
+  description: string;
+  image: string;
+  domain: string;
+  meta: string;
+  logo?: string;
+};
+
+const content: Record<Locale, LocaleContent> = {
   ru: {
     nav: [
       { href: '#services', label: 'Услуги' },
@@ -13,86 +59,96 @@ const content = {
     ],
     hero: {
       kicker: 'Цифровая студия полного цикла',
-      title: 'Создаём и развиваем цифровые продукты.',
+      title: 'Создаём, развиваем и поддерживаем цифровые продукты.',
       description:
-        'Делаем сайты, мобильные приложения, дизайн-системы, инфраструктуру и усиливаем команды через аутстаф. Берём как запуск под ключ, так и развитие существующих проектов.',
+        'Запускаем сайты и приложения под ключ, подключаем фронтенд- и бэкенд-разработку, настраиваем инфраструктуру и CI/CD, берём дизайн и можем усиливать команды отдельными специалистами или мини-командами.',
       primaryCta: 'Обсудить проект',
-      secondaryCta: 'Смотреть услуги',
+      secondaryCta: 'Посмотреть услуги',
     },
     servicesTitle: 'Что мы предлагаем',
     services: [
       {
         icon: 'WEB',
         title: 'Сайты под ключ',
-        description: 'Лендинги, корпоративные сайты, промо и продуктовые веб-платформы от идеи до релиза.',
+        description: 'Лендинги, корпоративные сайты, промо и продуктовые веб-платформы от идеи и дизайна до релиза и сопровождения.',
       },
       {
         icon: 'DEV',
         title: 'Поддержка существующего кода',
-        description: 'Фронтенд- и бэкенд-разработка, рефакторинг, развитие функциональности и стабилизация проектов.',
+        description: 'Фронтенд- и бэкенд-разработка, рефакторинг, стабилизация текущей кодовой базы, новые фичи и регулярные поставки.',
       },
       {
         icon: 'APP',
         title: 'Мобильные приложения',
-        description: 'Разработка под ключ и сопровождение существующих приложений на Swift, Kotlin и React Native.',
+        description: 'Нативная iOS и Android-разработка на Swift и Kotlin, React Native, а также развитие уже запущенных приложений.',
       },
       {
         icon: 'OPS',
         title: 'Инфраструктура и CI/CD',
-        description: 'Настройка VPS, AWS, окружений, GitHub Actions, GitLab CI и автоматизированных поставок.',
+        description: 'VPS, AWS, окружения, домены, сборки, GitHub Actions, GitLab CI и удобный деплой без ручной рутины.',
       },
       {
         icon: 'ART',
-        title: 'Дизайн и фирменный стиль',
-        description: 'Логотипы, айдентика, интерфейсы, дизайн-системы и качественная вёрстка.',
+        title: 'Дизайн и айдентика',
+        description: 'Логотипы, фирменный стиль, интерфейсы, дизайн-системы, баннеры и аккуратная вёрстка для запуска продукта.',
       },
       {
         icon: 'TEAM',
-        title: 'Аутстаф разработчиков',
-        description: 'Подключаем специалистов в вашу команду под конкретные задачи и этапы проекта.',
+        title: 'Аутстаф',
+        description: 'Подключаем отдельных разработчиков, проектные мини-команды и full-time ресурсы под конкретную задачу или этап роста.',
       },
     ],
     expertiseTitle: 'Технологии и форматы работы',
     expertise: [
-      'Frontend development',
-      'Backend development',
-      'Swift',
-      'Kotlin',
+      'iOS / Swift',
+      'Android / Kotlin',
       'React Native',
+      'Web / Frontend',
+      'Backend',
       'VPS / AWS',
       'GitHub Actions',
       'GitLab CI',
       'Design systems',
-      'Outstaff',
+      'Outstaff / teams',
     ],
     portfolioTitle: 'Портфолио',
-    portfolioLead: 'У нас уже есть готовые проекты и опыт в разных форматах цифровых продуктов.',
-    portfolioCta: 'Обсудить похожий проект',
-    projectAction: 'Подробнее',
+    portfolioLead: 'Ниже не абстрактные заглушки, а живые продукты и эксперименты, которые уже можно открыть и посмотреть.',
+    portfolioCta: 'Нужен похожий проект',
+    projectAction: 'Обсудить похожий кейс',
     aboutTitle: 'Как мы работаем',
     aboutDescription:
-      'Собираем понятный процесс вокруг продукта: исследуем задачу, проектируем решение, разрабатываем, настраиваем поставку и сопровождаем после запуска.',
+      'Собираем вокруг проекта понятный процесс: формулируем задачу, проектируем решение, делаем дизайн и код, настраиваем поставку и остаёмся на поддержке после запуска.',
     process: [
       {
         step: '01',
-        title: 'Старт и планирование',
-        description: 'Помогаем определить объём работ, архитектуру, сроки и понятную точку запуска.',
+        title: 'Определяем объём',
+        description: 'Разбираем цель продукта, подбираем стек, оцениваем сроки, команду и состав результата.',
       },
       {
         step: '02',
-        title: 'Производство',
-        description: 'Дизайн, разработка, инфраструктура и регулярные поставки без хаоса в коммуникации.',
+        title: 'Производим',
+        description: 'Дизайн, разработка, инфраструктура, тестирование и регулярные поставки без потери темпа.',
       },
       {
         step: '03',
-        title: 'Поддержка и рост',
-        description: 'Остаёмся рядом: поддерживаем кодовую базу, дорабатываем функциональность и масштабируем продукт.',
+        title: 'Поддерживаем',
+        description: 'Остаёмся рядом после релиза: развиваем продукт, стабилизируем код и масштабируем систему.',
       },
     ],
     testimonialsTitle: 'Отзывы клиентов',
     contactTitle: 'Контакты',
     contactText:
-      'Если нужен запуск с нуля, развитие текущего продукта или подключение разработчиков в команду, напишите нам.',
+      'Если нужен запуск нового продукта, развитие текущего проекта или усиление команды конкретными специалистами, напишите нам.',
+    form: {
+      title: 'Запрос на проект',
+      name: 'Имя',
+      company: 'Компания / проект',
+      email: 'Email',
+      phone: 'Телефон',
+      message: 'Коротко о задаче',
+      submit: 'Отправить запрос',
+      note: 'Форма соберёт письмо в ваш почтовый клиент с контактами и описанием задачи.',
+    },
   },
   en: {
     nav: [
@@ -102,9 +158,9 @@ const content = {
     ],
     hero: {
       kicker: 'Full-cycle digital studio',
-      title: 'We build and grow digital products.',
+      title: 'We build, support and scale digital products.',
       description:
-        'We deliver websites, mobile apps, design systems, infrastructure and team augmentation. We handle both greenfield launches and ongoing product support.',
+        'We launch websites and apps, strengthen existing frontend and backend codebases, set up infrastructure and CI/CD, handle design, and provide individual specialists or compact delivery teams.',
       primaryCta: 'Discuss a project',
       secondaryCta: 'View services',
     },
@@ -113,149 +169,146 @@ const content = {
       {
         icon: 'WEB',
         title: 'Turnkey websites',
-        description: 'Landing pages, corporate websites, promo pages and product platforms from concept to launch.',
+        description: 'Landing pages, corporate websites, promo pages and product web platforms from concept and design to launch and support.',
       },
       {
         icon: 'DEV',
         title: 'Existing code maintenance',
-        description: 'Frontend and backend development, refactoring, feature growth and codebase stabilization.',
+        description: 'Frontend and backend development, refactoring, stabilization of the current codebase, new features and regular delivery.',
       },
       {
         icon: 'APP',
         title: 'Mobile applications',
-        description: 'New mobile products and support for existing apps in Swift, Kotlin and React Native.',
+        description: 'Native iOS and Android development in Swift and Kotlin, React Native, and support for already launched apps.',
       },
       {
         icon: 'OPS',
         title: 'Infrastructure and CI/CD',
-        description: 'VPS and AWS setup, environments, GitHub Actions, GitLab CI and reliable delivery pipelines.',
+        description: 'VPS, AWS, environments, domains, builds, GitHub Actions, GitLab CI and deployment pipelines without manual routine.',
       },
       {
         icon: 'ART',
-        title: 'Design and brand identity',
-        description: 'Logos, visual identity, interfaces, design systems and polished front-end implementation.',
+        title: 'Design and identity',
+        description: 'Logos, brand identity, interfaces, design systems, banners and polished implementation ready for launch.',
       },
       {
         icon: 'TEAM',
-        title: 'Developer outstaffing',
-        description: 'We plug experienced specialists into your team for specific stages, scopes and delivery goals.',
+        title: 'Outstaffing',
+        description: 'We provide individual developers, compact product teams and full-time delivery capacity for a specific stage or scope.',
       },
     ],
     expertiseTitle: 'Technologies and engagement models',
     expertise: [
-      'Frontend development',
-      'Backend development',
-      'Swift',
-      'Kotlin',
+      'iOS / Swift',
+      'Android / Kotlin',
       'React Native',
+      'Web / Frontend',
+      'Backend',
       'VPS / AWS',
       'GitHub Actions',
       'GitLab CI',
       'Design systems',
-      'Outstaff',
+      'Outstaff / teams',
     ],
     portfolioTitle: 'Portfolio',
-    portfolioLead: 'We already have shipped products across several digital formats and user scenarios.',
-    portfolioCta: 'Discuss a similar project',
-    projectAction: 'Learn more',
+    portfolioLead: 'These are real products and experiments you can actually open and explore, not placeholder cards.',
+    portfolioCta: 'Need a similar project',
+    projectAction: 'Discuss a similar case',
     aboutTitle: 'How we work',
     aboutDescription:
-      'We build a clear delivery process around the product: shape the task, design the solution, ship the code, set up deployment and support the result after launch.',
+      'We build a clear process around the project: define the task, design the solution, produce the code and visuals, set up delivery and stay on support after launch.',
     process: [
       {
         step: '01',
-        title: 'Kickoff and planning',
-        description: 'We help define scope, architecture, timelines and a clear launch target.',
+        title: 'Define scope',
+        description: 'We map the product goal, choose the stack and estimate timing, team composition and final deliverables.',
       },
       {
         step: '02',
-        title: 'Production',
-        description: 'Design, development, infrastructure and regular delivery without communication chaos.',
+        title: 'Produce',
+        description: 'Design, engineering, infrastructure, testing and regular delivery without losing momentum.',
       },
       {
         step: '03',
-        title: 'Support and growth',
-        description: 'We stay involved: maintain the codebase, expand functionality and scale the product further.',
+        title: 'Support',
+        description: 'We stay involved after release: expand the product, stabilize the code and scale the system further.',
       },
     ],
     testimonialsTitle: 'Client testimonials',
     contactTitle: 'Contact',
     contactText:
-      'If you need a product from scratch, ongoing development or extra engineers in your team, get in touch.',
+      'If you need a new product, ongoing product development or extra specialists inside your team, reach out to us.',
+    form: {
+      title: 'Project request',
+      name: 'Name',
+      company: 'Company / project',
+      email: 'Email',
+      phone: 'Phone',
+      message: 'Tell us about the task',
+      submit: 'Send request',
+      note: 'The form prepares an email in your mail client with all contact details and project notes.',
+    },
   },
-} satisfies Record<
-  Locale,
-  {
-    nav: Array<{ href: string; label: string }>;
-    hero: {
-      kicker: string;
-      title: string;
-      description: string;
-      primaryCta: string;
-      secondaryCta: string;
-    };
-    servicesTitle: string;
-    services: Array<{ icon: string; title: string; description: string }>;
-    expertiseTitle: string;
-    expertise: string[];
-    portfolioTitle: string;
-    portfolioLead: string;
-    portfolioCta: string;
-    projectAction: string;
-    aboutTitle: string;
-    aboutDescription: string;
-    process: Array<{ step: string; title: string; description: string }>;
-    testimonialsTitle: string;
-    contactTitle: string;
-    contactText: string;
-  }
->;
+};
 
-const projects = {
+const projects: Record<Locale, ProjectCard[]> = {
   ru: [
     {
-      id: 'whoisit' as const,
+      id: 'whoisit',
       title: 'Кто Там',
-      description: 'Приложение для анонимного общения и распознавания пользователей.',
-      accent: 'project-visual project-visual-chat',
+      description: 'Продукт для анонимного общения с быстрым видеоматчингом и собственной веб-платформой.',
+      image: '/project-whoisit-shot.jpg',
+      logo: '/project-whoisit.png',
+      domain: 'whoisit.site',
+      meta: 'Web product',
     },
     {
-      id: 'watch' as const,
+      id: 'watch',
       title: 'Watch',
-      description: 'Интерфейс умных часов и мобильное приложение с кастомной визуальной системой.',
-      accent: 'project-visual project-visual-watch',
+      description: 'Social video player для совместного просмотра на web, mobile и TV с приложениями под iOS и Android.',
+      image: '/project-watch-shot.jpg',
+      logo: '/project-watch.svg',
+      domain: 'watch.net.ru',
+      meta: 'iOS / Android / Web',
     },
     {
-      id: 'balls' as const,
-      title: 'Шарики',
-      description: 'Яркая 3D casual-игра с упором на motion и визуальную простоту.',
-      accent: 'project-visual project-visual-balls',
+      id: 'airengine',
+      title: 'Air Engine',
+      description: '3D-движок и WebGPU playground с ray tracing, физикой, DOF и интерактивными сценами.',
+      image: '/project-airengine-shot.jpg',
+      domain: 'airengine.tech',
+      meta: 'WebGPU / 3D engine',
     },
   ],
   en: [
     {
-      id: 'whoisit' as const,
+      id: 'whoisit',
       title: 'WhoIsIt',
-      description: 'An anonymous chat and recognition-based social product.',
-      accent: 'project-visual project-visual-chat',
+      description: 'An anonymous communication product with fast video matching and its own web platform.',
+      image: '/project-whoisit-shot.jpg',
+      logo: '/project-whoisit.png',
+      domain: 'whoisit.site',
+      meta: 'Web product',
     },
     {
-      id: 'watch' as const,
+      id: 'watch',
       title: 'Watch',
-      description: 'A smartwatch interface and companion mobile app with a custom visual system.',
-      accent: 'project-visual project-visual-watch',
+      description: 'A social video player for watching together across web, mobile and TV with iOS and Android apps.',
+      image: '/project-watch-shot.jpg',
+      logo: '/project-watch.svg',
+      domain: 'watch.net.ru',
+      meta: 'iOS / Android / Web',
     },
     {
-      id: 'balls' as const,
-      title: 'Bubbles',
-      description: 'A bright 3D casual game focused on motion, color and clean interaction.',
-      accent: 'project-visual project-visual-balls',
+      id: 'airengine',
+      title: 'Air Engine',
+      description: 'A 3D engine and WebGPU playground with ray tracing, physics, DOF and interactive scenes.',
+      image: '/project-airengine-shot.jpg',
+      domain: 'airengine.tech',
+      meta: 'WebGPU / 3D engine',
     },
   ],
-} satisfies Record<
-  Locale,
-  Array<{ id: ProjectId; title: string; description: string; accent: string }>
->;
+};
 
 const testimonials = {
   ru: [
@@ -290,15 +343,12 @@ const testimonials = {
       avatarClass: 'avatar avatar-andrey',
     },
   ],
-} satisfies Record<
-  Locale,
-  Array<{ name: string; role: string; quote: string; avatarClass: string }>
->;
+} satisfies Record<Locale, Array<{ name: string; role: string; quote: string; avatarClass: string }>>;
 
 function App() {
   const [locale, setLocale] = useState<Locale>('ru');
   const [scrollY, setScrollY] = useState(0);
-  const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'hello@eye-studio.ru';
+  const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'info@eye-studio.ru';
   const t = content[locale];
   const localeProjects = projects[locale];
   const localeTestimonials = testimonials[locale];
@@ -320,9 +370,42 @@ function App() {
   const heroTranslate = -heroProgress * 28;
   const heroOpacity = 1 - heroProgress * 0.14;
 
+  function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const company = String(data.get('company') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const subject =
+      locale === 'ru'
+        ? `Запрос на проект от ${name || company || 'сайта'}`
+        : `Project request from ${name || company || 'website'}`;
+    const body = [
+      locale === 'ru' ? 'Имя' : 'Name',
+      name,
+      '',
+      locale === 'ru' ? 'Компания / проект' : 'Company / project',
+      company,
+      '',
+      'Email',
+      email,
+      '',
+      locale === 'ru' ? 'Телефон' : 'Phone',
+      phone,
+      '',
+      locale === 'ru' ? 'Задача' : 'Task',
+      message,
+    ].join('\n');
+
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   return (
     <div className="page-shell">
-      <header className={`site-header ${headerBrandVisible ? 'is-scrolled' : ''}`}>
+      <header className="site-header">
         <a
           className={`site-header-brand ${headerBrandVisible ? 'visible' : ''}`}
           href="#top"
@@ -440,11 +523,17 @@ function App() {
           <div className="projects-grid">
             {localeProjects.map((project) => (
               <article key={project.id} className="project">
-                <ProjectVisual id={project.id} accent={project.accent} />
+                <ProjectVisual project={project} />
                 <div className="project-body">
+                  <div className="project-meta">{project.meta}</div>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <a href="#contact">{t.projectAction}</a>
+                  <div className="project-links">
+                    <a href={`https://${project.domain}`} target="_blank" rel="noreferrer">
+                      {project.domain}
+                    </a>
+                    <a href="#contact">{t.projectAction}</a>
+                  </div>
                 </div>
               </article>
             ))}
@@ -480,12 +569,44 @@ function App() {
         </section>
 
         <section className="section contact-section" id="contact">
-          <div className="contact-card">
-            <h2>{t.contactTitle}</h2>
-            <p>{t.contactText}</p>
-            <a className="contact-link" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+          <div className="contact-layout">
+            <div className="contact-card">
+              <h2>{t.contactTitle}</h2>
+              <p>{t.contactText}</p>
+              <a className="contact-link" href={`mailto:${contactEmail}`}>
+                {contactEmail}
+              </a>
+            </div>
+
+            <form className="contact-form" onSubmit={handleContactSubmit}>
+              <h3>{t.form.title}</h3>
+              <div className="contact-fields">
+                <label className="field">
+                  <span>{t.form.name}</span>
+                  <input name="name" type="text" required />
+                </label>
+                <label className="field">
+                  <span>{t.form.company}</span>
+                  <input name="company" type="text" />
+                </label>
+                <label className="field">
+                  <span>{t.form.email}</span>
+                  <input name="email" type="email" required />
+                </label>
+                <label className="field">
+                  <span>{t.form.phone}</span>
+                  <input name="phone" type="tel" required />
+                </label>
+                <label className="field field-wide">
+                  <span>{t.form.message}</span>
+                  <textarea name="message" rows={5} required />
+                </label>
+              </div>
+              <button className="button button-primary contact-submit" type="submit">
+                {t.form.submit}
+              </button>
+              <p className="contact-note">{t.form.note}</p>
+            </form>
           </div>
         </section>
       </main>
@@ -493,42 +614,28 @@ function App() {
   );
 }
 
-function ProjectVisual({ id, accent }: { id: ProjectId; accent: string }) {
+function ProjectVisual({ project }: { project: ProjectCard }) {
   return (
-    <div className={accent} aria-hidden="true">
-      {id === 'whoisit' ? (
-        <div className="chat-preview">
-          <div className="chat-sheet chat-sheet-back" />
-          <div className="chat-sheet chat-sheet-front">
-            <div className="chat-toolbar" />
-            <div className="chat-avatars">
-              <span className="face face-left" />
-              <span className="face face-right" />
-            </div>
+    <div className={`project-visual ${project.id === 'airengine' ? 'project-visual-airengine' : ''}`}>
+      <img className="project-shot" src={project.image} alt={`${project.title} preview`} />
+      <div className="project-overlay">
+        {project.logo ? (
+          <div className="project-logo-badge">
+            <img src={project.logo} alt={`${project.title} logo`} />
           </div>
-        </div>
-      ) : null}
-
-      {id === 'watch' ? (
-        <div className="watch-preview">
-          <div className="watch-body">
-            <div className="watch-face">
-              <div className="watch-core" />
-            </div>
+        ) : (
+          <div className="project-logo-badge project-logo-badge-text">
+            <span>{project.title}</span>
           </div>
-        </div>
-      ) : null}
-
-      {id === 'balls' ? (
-        <div className="balls-preview">
-          <span className="ball ball-pink" />
-          <span className="ball ball-yellow" />
-          <span className="ball ball-blue" />
-          <span className="ball ball-green" />
-          <span className="ball ball-lilac" />
-          <span className="ball ball-orange" />
-        </div>
-      ) : null}
+        )}
+        <div className="project-domain-chip">{project.domain}</div>
+        {project.id === 'airengine' ? (
+          <div className="project-highlight">
+            <span>WebGPU</span>
+            <span>Ray tracing</span>
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }
