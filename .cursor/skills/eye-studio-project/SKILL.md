@@ -21,7 +21,9 @@ Read [operations](references/operations.md) for infrastructure or release work.
 - Preserve locally bundled Manrope, the centered large eye logo and whitespace.
   The user requested more color and substance on 2026-11-03: use the orange
   accent and peach/lime/blue/lavender project and plan surfaces. Cloud/sky
-  backgrounds remain cancelled. No invented reviews, metrics or customer claims.
+  backgrounds remain cancelled. The orange full-width capabilities strip with
+  repeated English service names was explicitly removed at the user’s request;
+  do not reintroduce it. No invented reviews, metrics or customer claims.
 - Preserve fixed navigation with a white-to-transparent lower gradient, header
   eye and shrinking hero logo. Mobile brand, account link, menu button and RU/EN
   must fit without wrapping; navigation opens through the mobile menu.

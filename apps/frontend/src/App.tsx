@@ -220,13 +220,6 @@ function Home({ locale, scrolled }: { locale: Locale; scrolled: boolean }) {
           </div>
         </div>
       </section>
-      <div className="capabilities-strip" aria-hidden="true">
-        <div>
-          WEB DEVELOPMENT <span>✳</span> MOBILE APPS <span>✳</span> DESIGN{" "}
-          <span>✳</span> DEVOPS <span>✳</span> PRODUCT SUPPORT <span>✳</span>{" "}
-          WEB DEVELOPMENT
-        </div>
-      </div>
       <section className="section wrap" id="work">
         <SectionHeading
           number="01"

@@ -284,26 +284,6 @@ p {
   font-size: 12px;
   line-height: 1.5;
 }
-.capabilities-strip {
-  background: var(--orange);
-  overflow: hidden;
-  padding: 20px 0;
-  border-block: 1px solid var(--orange);
-}
-.capabilities-strip > div {
-  width: max-content;
-  display: flex;
-  align-items: center;
-  gap: 37px;
-  font-size: 15px;
-  letter-spacing: 0.055em;
-  font-weight: 700;
-  transform: rotate(-0.001deg);
-}
-.capabilities-strip span {
-  font-size: 27px;
-  line-height: 1;
-}
 .section-heading {
   margin-bottom: 43px;
 }
@@ -1399,16 +1379,6 @@ select {
   }
   .hero-actions {
     gap: 14px;
-  }
-  .capabilities-strip {
-    padding: 15px 0;
-  }
-  .capabilities-strip > div {
-    font-size: 12px;
-    gap: 25px;
-  }
-  .capabilities-strip span {
-    font-size: 23px;
   }
   .heading-row {
     flex-direction: column;
