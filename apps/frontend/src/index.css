@@ -1,47 +1,55 @@
 * {
   box-sizing: border-box;
 }
-
 :root {
-  font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #121212;
-  background: #ffffff;
+  font-family:
+    "Manrope",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #181919;
+  background: #fff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
 html {
   scroll-behavior: smooth;
 }
-
 body {
   margin: 0;
   min-width: 320px;
-  background: #ffffff;
 }
-
-body,
 button,
-a {
+input,
+textarea,
+select {
   font-family: inherit;
 }
-
 a {
   color: inherit;
   text-decoration: none;
 }
-
 img {
-  display: block;
   max-width: 100%;
+  display: block;
 }
-
 button {
   border: 0;
 }
-
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #fa5d32;
+  outline-offset: 5px;
+}
+::selection {
+  background: #ddeb9a;
+  color: #181919;
+}
 #root {
   min-height: 100vh;
 }

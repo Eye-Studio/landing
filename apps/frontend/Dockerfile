@@ -8,6 +8,7 @@ RUN corepack enable && corepack prepare pnpm@9.15.4 --activate
 RUN pnpm -C apps/frontend install --frozen-lockfile
 
 COPY apps/frontend apps/frontend
+COPY apps/backend/plans.json apps/backend/plans.json
 RUN pnpm -C apps/frontend build
 
 FROM nginx:1.27-alpine

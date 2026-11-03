@@ -1,0 +1,5 @@
+{
+  "fullstack": { "id": "fullstack", "name": "Fullstack", "price": 100000 },
+  "team": { "id": "team", "name": "Web team", "price": 200000 },
+  "studio": { "id": "studio", "name": "Product team", "price": 500000 }
+}
