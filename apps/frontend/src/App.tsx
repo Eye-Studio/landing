@@ -8,6 +8,11 @@ import "./App.css";
 
 const money = (value: number, locale: Locale) =>
   new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US").format(value);
+const planAmount = (
+  plan: { price: number; priceUsd: number },
+  locale: Locale,
+) => money(locale === "en" ? plan.priceUsd : plan.price, locale);
+const currencySymbol = (locale: Locale) => (locale === "en" ? "$" : "₽");
 const selectedPlan = () => {
   const id = new URLSearchParams(window.location.search).get("plan");
   return plans.find((p) => p.id === id)?.id || "fullstack";
@@ -419,9 +424,10 @@ function Home({ locale, scrolled }: { locale: Locale; scrolled: boolean }) {
                   {plan.description[locale === "ru" ? 0 : 1]}
                 </p>
                 <div className="plan-price">
-                  {money(plan.price, locale)}{" "}
+                  {planAmount(plan, locale)}{" "}
                   <span>
-                    ₽<small>/ {t("месяц", "month")}</small>
+                    {currencySymbol(locale)}
+                    <small>/ {t("месяц", "month")}</small>
                   </span>
                 </div>
                 <div className="role-chips">
@@ -794,6 +800,12 @@ function ClientArea({ locale, path }: { locale: Locale; path: string }) {
     }
   }
   async function pay() {
+    if (locale === "en") {
+      setError(
+        "USD payments are not connected yet. Please contact the studio.",
+      );
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -880,7 +892,8 @@ function ClientArea({ locale, path }: { locale: Locale; path: string }) {
               <span>{t("Выбранный план", "Selected plan")}</span>
               <strong>{currentPlan.name}</strong>
               <span>
-                {money(currentPlan.price, locale)} ₽ / {t("месяц", "month")}
+                {planAmount(currentPlan, locale)} {currencySymbol(locale)} /{" "}
+                {t("месяц", "month")}
               </span>
             </div>
             <a href="/#plans">← {t("Сравнить планы", "Compare plans")}</a>
@@ -1099,8 +1112,8 @@ function ClientArea({ locale, path }: { locale: Locale; path: string }) {
                 >
                   {plans.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.name} — {money(p.price, locale)} ₽ /{" "}
-                      {t("месяц", "month")}
+                      {p.name} — {planAmount(p, locale)}{" "}
+                      {currencySymbol(locale)} / {t("месяц", "month")}
                     </option>
                   ))}
                 </select>
@@ -1113,12 +1126,16 @@ function ClientArea({ locale, path }: { locale: Locale; path: string }) {
               <p>{currentPlan.description[locale === "ru" ? 0 : 1]}</p>
             </div>
             <div className="checkout-box">
-              <strong>{money(currentPlan.price, locale)} ₽</strong>
+              <strong>
+                {planAmount(currentPlan, locale)} {currencySymbol(locale)}
+              </strong>
               <span>{t("за один месяц", "for one month")}</span>
               <button
                 className="button dark"
                 type="button"
-                disabled={busy || !paymentConfig?.paymentsEnabled}
+                disabled={
+                  busy || locale === "en" || !paymentConfig?.paymentsEnabled
+                }
                 onClick={pay}
               >
                 {busy
@@ -1127,20 +1144,22 @@ function ClientArea({ locale, path }: { locale: Locale; path: string }) {
                 <Arrow />
               </button>
               <p className="form-note">
-                {paymentConfig?.paymentsEnabled
-                  ? t(
-                      "СБП доступна на странице банка, если подключена студией. Автоматических списаний нет.",
-                      "SBP is available on the bank page when enabled by the studio. No automatic charges.",
-                    )
-                  : paymentConfig
+                {locale === "en"
+                  ? "USD payments are not connected yet. Contact info@eye-studio.ru to discuss your plan."
+                  : paymentConfig?.paymentsEnabled
                     ? t(
-                        "Оплата пока не подключена. Мы сообщим о запуске после настройки Сбера.",
-                        "Payment is not connected yet. We will announce it after Sber setup.",
+                        "СБП доступна на странице банка, если подключена студией. Автоматических списаний нет.",
+                        "SBP is available on the bank page when enabled by the studio. No automatic charges.",
                       )
-                    : t(
-                        "Не удалось проверить доступность оплаты. Обновите страницу позже.",
-                        "Could not check payment availability. Please refresh later.",
-                      )}
+                    : paymentConfig
+                      ? t(
+                          "Оплата пока не подключена. Мы сообщим о запуске после настройки Сбера.",
+                          "Payment is not connected yet. We will announce it after Sber setup.",
+                        )
+                      : t(
+                          "Не удалось проверить доступность оплаты. Обновите страницу позже.",
+                          "Could not check payment availability. Please refresh later.",
+                        )}
               </p>
             </div>
           </section>

@@ -54,10 +54,14 @@ Read [operations](references/operations.md) for infrastructure or release work.
   in `src/api.ts`. Customer accounts and sessions persist in SQLite, not browser
   localStorage. `apps/backend/OPERATIONS.md` describes local setup and release.
 - The single price catalog is `apps/backend/plans.json`, imported by frontend
-  and backend: 100,000 RUB fullstack; 200,000 frontend + backend; 500,000 frontend
+  and backend: 95,000 RUB fullstack; 195,000 frontend + backend; 495,000 frontend
   + backend + mobile + DevOps, per month. Describe actual tasks and agreed
   capacity, not unlimited work, invented hours or guarantees. Turnkey projects
-  are separately scoped. User clarified these are monthly plans.
+  are separately scoped. User clarified these are monthly plans. English prices
+  are fixed USD quotes: $995 / $1,995 / $4,995 (`priceUsd` in the catalog), not FX
+  conversions. Show them in plans, registration and account selection. Sber
+  checkout is RUB-only; disable USD checkout until a USD provider is configured.
+  Historical order amounts retain the original currency regardless of locale.
 - Order/API/bank amounts are integer kopecks. One verified bank payment adds
   one calendar month exactly once. There are no automatic recurring debits.
 - User confirmed no Sber merchant credentials yet. Payments remain disabled

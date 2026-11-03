@@ -912,7 +912,7 @@ class EyeHandler(BaseHTTPRequestHandler):
 
     def _handle_plans(self) -> None:
         plans = [
-            {"id": p["id"], "name": p["name"], "price": p["price"]}
+            {"id": p["id"], "name": p["name"], "price": p["price"], "priceUsd": p["priceUsd"]}
             for p in PLANS.values()
         ]
         self._send_json(HTTPStatus.OK, {"plans": plans})

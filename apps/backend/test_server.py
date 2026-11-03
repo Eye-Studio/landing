@@ -137,7 +137,7 @@ class APITest(unittest.TestCase):
     def test_price_pending_and_repeated_settlement(self):
         self.register(); self.enable_bank()
         order = self.create_order()
-        self.assertEqual(order['amount'], 10_000_000)  # API and bank use kopecks
+        self.assertEqual(order['amount'], 9_500_000)  # API and bank use kopecks
         bank_id, payload = self.paid_payload(order)
         self.assertEqual(self.request('POST', f"/api/payments/{order['id']}/refresh", {})[1]['subscription'], None)
         status, retry = self.request('POST', '/api/payments', {'planId':'fullstack'})
@@ -212,7 +212,7 @@ class APITest(unittest.TestCase):
         rows = self.state.db.execute('SELECT * FROM orders', fetchall=True)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]['status'], 'registration_unknown')
-        self.assertEqual(rows[0]['amount'], 10_000_000)
+        self.assertEqual(rows[0]['amount'], 9_500_000)
         self.assertEqual(self.request('POST', '/api/payments', {'planId':'fullstack'})[0], 409)
         self.assertEqual(len(BankHandler.registrations), 0)
 

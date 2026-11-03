@@ -27,7 +27,11 @@ The tests use an HTTP mock bank on loopback; they never call Sber or charge mone
 ## Plans and accounting
 
 `apps/backend/plans.json` is the single catalog imported by the frontend and
-backend: Fullstack 100,000 RUB, Web team 200,000 RUB, Product team 500,000 RUB.
+backend: Fullstack 95,000 RUB, Web team 195,000 RUB, Product team 495,000 RUB.
+English quotes use separate fixed `priceUsd` values: 995 / 1,995 / 4,995 USD.
+These are not exchange-rate conversions. USD checkout remains disabled; the Sber
+adapter registers RUB orders only. Existing order amounts/currency are never
+recomputed when the catalog or page language changes.
 Catalog prices are whole rubles; all stored order amounts, API order amounts and
 bank amounts are integer **kopecks**. One confirmed payment adds one calendar
 month, exactly once. There are no automatic recurring debits. Scope/capacity and
