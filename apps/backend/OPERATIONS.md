@@ -57,6 +57,11 @@ accounts/orders across recreations. **Do not run compose down -v** on production
 Back up SQLite using its online backup API (or stop the API first); copying only
 the `.db` file while WAL writes are active is not a consistent backup.
 
+Both images share the established `${GHCR_REPO}-frontend` registry package:
+frontend uses the commit SHA tag, backend uses `backend-<commit SHA>`. Creating
+a separate backend package was denied by GHCR in the first release; this naming
+keeps the existing repository's package permissions and needs no new token.
+
 `backend.env` next to the deployed compose is an optional **server-managed** file;
 it is never written by CI and is gitignored. Docker Compose 2.24+ is required for
 optional env files. Without that file payments stay disabled. `APP_ORIGIN` and

@@ -11,6 +11,12 @@ Docker builds → frontend/backend GHCR images tagged with commit SHA → upload
 SSH writes the application `.env`, pulls and starts compose, recreates nginx.
 Telegram sends/edits deployment status cards. This is the existing release path.
 
+Registry convention: both images use the existing `${GHCR_REPO}-frontend`
+package, with frontend tag `${IMAGE_TAG}` and backend tag `backend-${IMAGE_TAG}`.
+The first deployment of client accounts failed publishing the new
+`landing-backend` package with registry `denied`; reusing the established package
+avoids expanding registry access. Keep build/push and compose tags in sync.
+
 Source files: `apps/frontend/Dockerfile`, `apps/frontend/nginx/default.conf`,
 `deploy/docker-compose.prod.yml`, `deploy/nginx.conf`, `deploy/.env.example`.
 

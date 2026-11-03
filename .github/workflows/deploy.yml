@@ -75,9 +75,9 @@ jobs:
       - name: Build & push backend
         run: |
           docker build -f apps/backend/Dockerfile \
-            -t ghcr.io/${{ vars.GHCR_OWNER }}/${{ vars.GHCR_REPO }}-backend:${{ steps.meta.outputs.tag }} \
+            -t ghcr.io/${{ vars.GHCR_OWNER }}/${{ vars.GHCR_REPO }}-frontend:backend-${{ steps.meta.outputs.tag }} \
             apps/backend
-          docker push ghcr.io/${{ vars.GHCR_OWNER }}/${{ vars.GHCR_REPO }}-backend:${{ steps.meta.outputs.tag }}
+          docker push ghcr.io/${{ vars.GHCR_OWNER }}/${{ vars.GHCR_REPO }}-frontend:backend-${{ steps.meta.outputs.tag }}
 
       - name: Notify Telegram (build failed)
         if: ${{ failure() && steps.telegram_start.outputs.message_id != '' }}

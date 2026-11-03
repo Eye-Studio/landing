@@ -1,6 +1,7 @@
 services:
   backend:
-    image: ghcr.io/${GHCR_OWNER}/${GHCR_REPO}-backend:${IMAGE_TAG}
+    # Reuse the existing package's repository permissions; separate image by tag.
+    image: ghcr.io/${GHCR_OWNER}/${GHCR_REPO}-frontend:backend-${IMAGE_TAG}
     env_file:
       - path: ./backend.env
         required: false
